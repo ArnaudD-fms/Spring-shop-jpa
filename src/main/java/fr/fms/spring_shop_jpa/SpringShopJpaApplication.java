@@ -1,13 +1,50 @@
 package fr.fms.spring_shop_jpa;
 
+import fr.fms.spring_shop_jpa.dao.ArticleRepository;
+import fr.fms.spring_shop_jpa.dao.CategoryRepository;
+import fr.fms.spring_shop_jpa.entities.Article;
+import fr.fms.spring_shop_jpa.entities.Category;
+import org.jspecify.annotations.NonNull;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SpringShopJpaApplication {
+public class SpringShopJpaApplication implements CommandLineRunner {
+
+	private final ArticleRepository articleRepository;
+	private final CategoryRepository categoryRepository;
+
+	public SpringShopJpaApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
+		this.articleRepository = articleRepository;
+		this.categoryRepository = categoryRepository;
+	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringShopJpaApplication.class, args);
+	}
+
+	@Override
+	public void run(String @NonNull ... args) {
+		Category smartphone = categoryRepository.save(new Category("Smartphone"));
+		Category tablet = categoryRepository.save(new Category("Tablette"));
+		Category pc = categoryRepository.save(new Category("PC"));
+
+
+		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000,smartphone));
+		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 2000, smartphone));
+		articleRepository.save(new Article("SpaceTab", "Samsung", 100, tablet));
+		articleRepository.save(new Article("ePad", "Apple", 99.99, tablet));
+		articleRepository.save(new Article("R510", "Asus", 2000, pc));
+		articleRepository.save(new Article("F2200X", "MSI", 1000, pc));
+
+		for (Article article : articleRepository.findByBrand("Samsung")) {
+			System.out.println(article);
+		}
+
+		for (Article article : articleRepository.searchArticles("sung", 200)) {
+			System.out.println(article);
+		}
 	}
 
 }
