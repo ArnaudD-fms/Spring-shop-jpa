@@ -63,7 +63,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// Exercice 1.4
 		System.out.println("Suppression de l'article d'id 1");
 		articleRepository.deleteById(1L);
-		System.out.println(articleRepository.findById(1L));
+		System.out.println(articleRepository.existsById(1L));
 	}
 
 }
