@@ -9,6 +9,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
 
@@ -64,6 +66,15 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		System.out.println("Suppression de l'article d'id 1");
 		articleRepository.deleteById(1L);
 		System.out.println(articleRepository.existsById(1L));
+
+		// Exercice 1.5
+		Article article = articleRepository.findById(2L).orElseThrow(() -> new RuntimeException("Article introuvable"));
+		article.setName("Nouveau nom");
+		articleRepository.save(article);
+		System.out.println("Modification du nom de l'article d'id 2 : ");
+		System.out.println(article);
+
+
 	}
 
 }
