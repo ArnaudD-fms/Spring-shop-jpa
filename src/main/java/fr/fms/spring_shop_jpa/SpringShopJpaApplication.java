@@ -8,6 +8,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.domain.Sort;
 
 import java.util.Optional;
 
@@ -73,6 +74,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		articleRepository.save(article);
 		System.out.println("Modification du nom de l'article d'id 2 : ");
 		System.out.println(article);
+
+		// Exercice 1.6
+		System.out.println("Catégories affichées dans l'odre croissant : ");
+		System.out.println(categoryRepository.findAll(Sort.by(Sort.Direction.ASC, "name")));
+		System.out.println("Catégories affichées dans l'odre décroissant : ");
+		System.out.println(categoryRepository.findAll(Sort.by(Sort.Direction.DESC, "name")));
 
 
 	}
