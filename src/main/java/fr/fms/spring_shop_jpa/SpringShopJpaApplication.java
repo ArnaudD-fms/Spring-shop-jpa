@@ -31,12 +31,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		Category pc = categoryRepository.save(new Category("PC"));
 
 
-		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000,smartphone));
-		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 2000, smartphone));
-		articleRepository.save(new Article("SpaceTab", "Samsung", 100, tablet));
-		articleRepository.save(new Article("ePad", "Apple", 99.99, tablet));
-		articleRepository.save(new Article("R510", "Asus", 2000, pc));
-		articleRepository.save(new Article("F2200X", "MSI", 1000, pc));
+		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000,smartphone, "Smartphone haut de gamme"));
+		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 2000, smartphone, "Smartphone cher et compatible avec rien"));
+		articleRepository.save(new Article("SpaceTab", "Samsung", 100, tablet, "Une tablette"));
+		articleRepository.save(new Article("ePad", "Apple", 99.99, tablet, "Une tablette"));
+		articleRepository.save(new Article("R510", "Asus", 2000, pc, "Un PC"));
+		articleRepository.save(new Article("F2200X", "MSI", 1000, pc, "Un PC"));
 
 		for (Article article : articleRepository.findByBrand("Samsung")) {
 			System.out.println(article);
@@ -53,6 +53,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		System.out.println(articleRepository.findByName("ePad"));
 		System.out.println("Récupération de tous les articles : ");
 		System.out.println(articleRepository.findAll());
+
+		// Exercice 1.3
+		System.out.println("Récupération de tous les articles de marque Asus et contenant \"pc\" dans la description : ");
+		for (Article article : articleRepository.searchArticles("Asus", "PC")) {
+			System.out.println(article);
+		}
 	}
 
 }

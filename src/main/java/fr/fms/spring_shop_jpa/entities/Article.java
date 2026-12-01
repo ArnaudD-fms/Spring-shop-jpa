@@ -10,17 +10,19 @@ public class Article {
     private String name;
     private String brand;
     private double price;
+    private String description;
 
     @ManyToOne
     private Category category;
 
     public Article() {}
 
-    public Article(String name, String brand, double price, Category category) {
+    public Article(String name, String brand, double price, Category category, String description) {
         this.name = name;
         this.brand = brand;
         this.price = price;
         this.category = category;
+        this.description = description;
     }
 
     public long getId() {
