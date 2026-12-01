@@ -59,6 +59,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		for (Article article : articleRepository.searchArticles("Asus", "PC")) {
 			System.out.println(article);
 		}
+
+		// Exercice 1.4
+		System.out.println("Suppression de l'article d'id 1");
+		articleRepository.deleteById(1L);
+		System.out.println(articleRepository.findById(1L));
 	}
 
 }
