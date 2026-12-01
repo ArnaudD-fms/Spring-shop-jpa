@@ -81,6 +81,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		System.out.println("Catégories affichées dans l'odre décroissant : ");
 		System.out.println(categoryRepository.findAll(Sort.by(Sort.Direction.DESC, "name")));
 
+		// Exercice 1.7
+		System.out.println("Tous les articles de la catégorie \"pc\" : ");
+		System.out.println(articleRepository.findByCategoryName("pc"));
+
 
 	}
 
