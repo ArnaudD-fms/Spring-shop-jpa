@@ -57,7 +57,12 @@ public class Article {
 
     @Override
     public String toString() {
-        return name;
+        return "Article{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", brand='" + brand + '\'' +
+                ", price=" + price +
+                ", category=" + category +
+                '}';
     }
-
 }

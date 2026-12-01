@@ -45,6 +45,14 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		for (Article article : articleRepository.searchArticles("sung", 200)) {
 			System.out.println(article);
 		}
+
+		// Exercice 1.2
+		System.out.println("Récupération de l'article d'id 1 : ");
+		System.out.println(articleRepository.findById(1L));
+		System.out.println("Récupération de l'article avec le nom : ");
+		System.out.println(articleRepository.findByName("ePad"));
+		System.out.println("Récupération de tous les articles : ");
+		System.out.println(articleRepository.findAll());
 	}
 
 }
