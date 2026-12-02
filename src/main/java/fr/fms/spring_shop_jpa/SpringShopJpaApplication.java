@@ -1,5 +1,6 @@
 package fr.fms.spring_shop_jpa;
 
+import fr.fms.spring_shop_jpa.console.AdminConsole;
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
@@ -10,18 +11,18 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.domain.Sort;
 
-import java.util.Optional;
-
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
 
 	private final ArticleRepository articleRepository;
 	private final CategoryRepository categoryRepository;
+	private final AdminConsole adminConsole;
 
-	public SpringShopJpaApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
+	public SpringShopJpaApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository, AdminConsole adminConsole) {
 		this.articleRepository = articleRepository;
 		this.categoryRepository = categoryRepository;
-	}
+        this.adminConsole = adminConsole;
+    }
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringShopJpaApplication.class, args);
@@ -41,6 +42,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		articleRepository.save(new Article("R510", "Asus", 2000, pc, "Un PC"));
 		articleRepository.save(new Article("F2200X", "MSI", 1000, pc, "Un PC"));
 
+		adminConsole.run();
+
+
+	}
+
+	private void runExercices() {
+		// Exercice 1.1
 		for (Article article : articleRepository.findByBrand("Samsung")) {
 			System.out.println(article);
 		}
@@ -84,8 +92,6 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// Exercice 1.7
 		System.out.println("Tous les articles de la catégorie \"pc\" : ");
 		System.out.println(articleRepository.findByCategoryName("pc"));
-
-
 	}
 
 }
